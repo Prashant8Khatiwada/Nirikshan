@@ -54,7 +54,7 @@ export function NewStudentForm({ sections }: { sections: { id: number; label: st
       </div>
 
       <fieldset className="space-y-1 border-t border-neutral-100 pt-3">
-        <legend className="text-xs text-neutral-500">Optional extra info (e.g. "Guardian phone")</legend>
+        <legend className="text-xs text-neutral-500">Optional extra info (e.g. &ldquo;Guardian phone&rdquo;)</legend>
         <div className="flex gap-2">
           <input
             name="extraFieldKey"

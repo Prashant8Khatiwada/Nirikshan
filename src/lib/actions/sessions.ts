@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { assessmentCriteria, assessments, scores, sessions } from "@/db/schema";
 
-type ActionResult<T = Record<string, never>> = ({ ok: true } & T) | { ok: false; error: string };
+type ActionResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 const sessionInputSchema = z.object({
   subjectId: z.coerce.number().int().positive(),
