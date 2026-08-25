@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nirikshan
+      POSTGRES_PASSWORD: nirikshan
+      POSTGRES_DB: nirikshan
+    ports:
+      - "5434:5432"
+    volumes:
+      - nirikshan_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nirikshan"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nirikshan_db_data:
